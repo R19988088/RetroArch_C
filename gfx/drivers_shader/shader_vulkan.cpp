@@ -1615,7 +1615,9 @@ void vulkan_filter_chain::end_frame(VkCommandBuffer cmd)
     * TODO: We can improve pipelining by figuring out which
     * pass is the last that reads from
     * the history and dispatch the copy earlier. */
-   if (!original_history.empty())
+   if (   !original_history.empty()
+       && (common.total_subframes <= 1
+       ||  common.current_subframe >= common.total_subframes))
    {
       DeferredDisposer disposer(deferred_calls[current_sync_index]);
       update_history(disposer, cmd);
